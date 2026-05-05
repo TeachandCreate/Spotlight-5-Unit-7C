@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 5 Unit 7C — It's Fun!</title>
+<style>
+@import url('https://cdn.fontsource.org/nunito/400.css');
+@import url('https://cdn.fontsource.org/nunito/700.css');
+@import url('https://cdn.fontsource.org/nunito/800.css');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #74b9ff, #a29bfe, #fd79a8, #fdcb6e);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.header {
+  text-align: center;
+  padding: 30px 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid rgba(255,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.header h1 {
+  font-size: 3.5em;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+  margin-bottom: 5px;
+}
+
+.header .subtitle {
+  font-size: 2em;
+  color: #ffeaa7;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header .emoji-row {
+  font-size: 2.5em;
+  margin-top: 10px;
+}
+
+.nav-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(5px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.nav-btn:hover, .nav-btn.active {
+  transform: scale(1.1);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.nav-btn[data-section="vocab"] { background: #e17055; }
+.nav-btn[data-section="games"] { background: #00b894; }
+.nav-btn[data-section="pron"] { background: #6c5ce7; }
+.nav-btn[data-section="reading"] { background: #0984e3; }
+.nav-btn[data-section="writing"] { background: #fdcb6e; color: #2d3436; }
+.nav-btn[data-section="vpr"] { background: #d63031; }
+.nav-btn[data-section="homework"] { background: #2d3436; }
+
+.section {
+  display: none;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 25px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.card h2 {
+  font-size: 2.2em;
+  color: #2d3436;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card h3 {
+  font-size: 1.6em;
+  color: #6c5ce7;
+  margin: 20px 0 15px;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.vocab-card {
+  background: linear-gradient(135deg, #fff, #f8f9fa);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s;
+  border: 3px solid #dfe6e9;
+  position: relative;
+  overflow: hidden;
+}
+
+.vocab-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  border-color: #6c5ce7;
+}
+
+.vocab-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.vocab-card .word {
+  font-size: 1.8em;
+  font-weight: 800;
+  color: #2d3436;
+  margin-bottom: 5px;
+}
+
+.vocab-card .translation {
+  font-size: 1.3em;
+  color: #636e72;
+  font-weight: 600;
+}
+
+.vocab-card .example {
+  font-size: 1.1em;
+  color: #0984e3;
+  margin-top: 10px;
+  font-style: italic;
+  display: none;
+}
+
+.vocab-card.show-example .example { display: block; }
+
+.vocab-card .audio-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #6c5ce7;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.vocab-card .audio-btn:hover {
+  transform: scale(1.2);
+  background: #a29bfe;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 18px 25px;
+  margin: 10px 0;
+  border: 3px solid #dfe6e9;
+  border-radius: 15px;
+  background: #fff;
+  font-size: 1.3em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+  text-align: left;
+}
+
+.quiz-option:hover {
+  border-color: #6c5ce7;
+  background: #f8f7ff;
+  transform: translateX(10px);
+}
+
+.quiz-option.correct {
+  border-color: #00b894;
+  background: #d4fce4;
+  color: #00b894;
+}
+
+.quiz-option.wrong {
+  border-color: #d63031;
+  background: #ffe0e0;
+  color: #d63031;
+}
+
+.game-container {
+  text-align: center;
+}
+
+.game-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  min-height: 200px;
+  align-items: center;
+}
+
+.game-card {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  padding: 20px 30px;
+  border-radius: 15px;
+  font-size: 1.5em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s;
+  user-select: none;
+  min-width: 150px;
+  text-align: center;
+}
+
+.game-card:hover { transform: scale(1.05); }
+.game-card.matched { background: #00b894; opacity: 0.7; pointer-events: none; }
+.game-card.flipped { background: #fdcb6e; color: #2d3436; }
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.match-item {
+  background: #fff;
+  border: 3px solid #dfe6e9;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+.match-item:hover { border-color: #6c5ce7; transform: scale(1.05); }
+.match-item.selected { border-color: #0984e3; background: #e8f4fd; }
+.match-item.matched { border-color: #00b894; background: #d4fce4; pointer-events: none; }
+
+.score-display {
+  font-size: 2em;
+  font-weight: 800;
+  color: #6c5ce7;
+  margin: 15px 0;
+}
+
+.timer-display {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #d63031;
+  margin: 10px 0;
+}
+
+.btn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.3em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+  margin: 5px;
+  color: #fff;
+}
+
+.btn:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+
+.btn-primary { background: #6c5ce7; }
+.btn-success { background: #00b894; }
+.btn-danger { background: #d63031; }
+.btn-warning { background: #fdcb6e; color: #2d3436; }
+.btn-info { background: #0984e3; }
+
+.input-group {
+  margin: 15px 0;
+}
+
+.input-group label {
+  display: block;
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #2d3436;
+  margin-bottom: 8px;
+}
+
+.input-group input, .input-group textarea {
+  width: 100%;
+  padding: 15px;
+  border: 3px solid #dfe6e9;
+  border-radius: 12px;
+  font-size: 1.2em;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.3s;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+  border-color: #6c5ce7;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108,92,231,0.2);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 25px;
+  background: #dfe6e9;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00b894, #6c5ce7);
+  border-radius: 15px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.feedback {
+  padding: 20px;
+  border-radius: 15px;
+  font-size: 1.3em;
+  font-weight: 700;
+  margin: 15px 0;
+  text-align: center;
+  display: none;
+}
+
+.feedback.show { display: block; animation: fadeIn 0.3s ease; }
+.feedback.success { background: #d4fce4; color: #00b894; border: 2px solid #00b894; }
+.feedback.error { background: #ffe0e0; color: #d63031; border: 2px solid #d63031; }
+.feedback.info { background: #e8f4fd; color: #0984e3; border: 2px solid #0984e3; }
+
+.drag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.drag-item {
+  padding: 12px 20px;
+  background: #6c5ce7;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 1.2em;
+  font-weight: 600;
+  cursor: grab;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.drag-item:active { cursor: grabbing; }
+.drag-item:hover { transform: scale(1.1); }
+
+.drop-zone {
+  min-height: 60px;
+  border: 3px dashed #b2bec3;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.drop-zone.over { border-color: #6c5ce7; background: #f8f7ff; }
+
+.homework-card {
+  background: linear-gradient(135deg, #fff, #f8f9fa);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 15px 0;
+  border-left: 6px solid;
+}
+
+.homework-card.easy { border-color: #00b894; }
+.homework-card.medium { border-color: #fdcb6e; }
+.homework-card.hard { border-color: #d63031; }
+
+.homework-card .level-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 1em;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.homework-card.easy .level-badge { background: #00b894; }
+.homework-card.medium .level-badge { background: #fdcb6e; color: #2d3436; }
+.homework-card.hard .level-badge { background: #d63031; }
+
+.postcard-template {
+  background: #fff8e1;
+  border: 3px solid #fdcb6e;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 20px 0;
+  position: relative;
+  font-family: 'Nunito', sans-serif;
+}
+
+.postcard-template .stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 80px;
+  height: 100px;
+  background: #ffeaa7;
+  border: 2px dashed #fdcb6e;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5em;
+}
+
+.postcard-template .address {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 250px;
+  text-align: right;
+  font-size: 1em;
+  color: #636e72;
+  line-height: 1.8;
+}
+
+.postcard-template .message {
+  font-size: 1.2em;
+  line-height: 2;
+  margin-right: 280px;
+  padding-right: 20px;
+}
+
+.postcard-template .message textarea {
+  width: 100%;
+  min-height: 200px;
+  border: 2px dashed #fdcb6e;
+  border-radius: 10px;
+  padding: 15px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1em;
+  resize: vertical;
+  background: transparent;
+}
+
+.vpr-question {
+  background: #fff;
+  border: 3px solid #dfe6e9;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px 0;
+  transition: all 0.3s;
+}
+
+.vpr-question:hover { border-color: #6c5ce7; }
+
+.vpr-question .q-num {
+  display: inline-block;
+  background: #6c5ce7;
+  color: #fff;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 35px;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.vpr-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.vpr-option {
+  padding: 12px 18px;
+  border: 2px solid #dfe6e9;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+.vpr-option:hover { border-color: #6c5ce7; background: #f8f7ff; }
+.vpr-option.selected { border-color: #6c5ce7; background: #6c5ce7; color: #fff; }
+.vpr-option.correct-answer { border-color: #00b894; background: #00b894; color: #fff; }
+.vpr-option.wrong-answer { border-color: #d63031; background: #d63031; color: #fff; }
+
+.tab-container {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: 2px solid #dfe6e9;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+}
+
+.tab-btn.active { border-color: #6c5ce7; border-bottom-color: #fff; background: #fff; color: #6c5ce7; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.emoji-big { font-size: 3em; }
+
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.word-scramble {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.scramble-letter {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #6c5ce7;
+  color: #fff;
+  font-size: 1.8em;
+  font-weight: 800;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.scramble-letter:hover { transform: scale(1.1); }
+.scramble-letter.used { opacity: 0.3; pointer-events: none; }
+
+.answer-slots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 15px 0;
+  min-height: 60px;
+}
+
+.answer-slot {
+  width: 55px;
+  height: 55px;
+  border: 3px dashed #b2bec3;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8em;
+  font-weight: 800;
+  color: #6c5ce7;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.answer-slot:hover { border-color: #6c5ce7; }
+.answer-slot.filled { border-style: solid; border-color: #6c5ce7; }
+
+.sentence-builder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.word-chip {
+  padding: 10px 20px;
+  background: #a29bfe;
+  color: #fff;
+  border-radius: 25px;
+  font-size: 1.2em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.word-chip:hover { transform: scale(1.1); }
+.word-chip.used { opacity: 0.3; pointer-events: none; }
+
+.built-sentence {
+  min-height: 60px;
+  border: 3px dashed #b2bec3;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 15px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+.built-sentence .word-chip { background: #0984e3; }
+
+.pronunciation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.pron-card {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pron-card:hover { transform: scale(1.05); }
+
+.pron-card .pron-word {
+  font-size: 1.8em;
+  font-weight: 800;
+}
+
+.pron-card .pron-sound {
+  font-size: 1.3em;
+  opacity: 0.9;
+}
+
+.star-rating {
+  font-size: 2em;
+  color: #fdcb6e;
+}
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 2em; }
+  .header .subtitle { font-size: 1.3em; }
+  .card { padding: 20px; }
+  .card h2 { font-size: 1.5em; }
+  .vocab-card .word { font-size: 1.3em; }
+  .nav-btn { padding: 8px 14px; font-size: 0.9em; }
+  .postcard-template .message { margin-right: 0; }
+  .postcard-template .address { position: static; margin-top: 20px; text-align: left; }
+}
+
+.scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 55px;
+  height: 55px;
+  background: #6c5ce7;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5em;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  transition: all 0.3s;
+  z-index: 999;
+  display: none;
+}
+
+.scroll-top:hover { transform: scale(1.1); }
+.scroll-top.show { display: block; }
+
+.fill-blank {
+  display: inline-block;
+  min-width: 120px;
+  border-bottom: 3px solid #6c5ce7;
+  padding: 2px 10px;
+  margin: 0 5px;
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #6c5ce7;
+}
+
+.fill-blank input {
+  border: none;
+  border-bottom: 2px solid #b2bec3;
+  font-size: 1em;
+  width: 100px;
+  text-align: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: #6c5ce7;
+  background: transparent;
+}
+
+.fill-blank input:focus { outline: none; border-bottom-color: #6c5ce7; }
+
+.fill-blank.correct input { border-bottom-color: #00b894; color: #00b894; }
+.fill-blank.wrong input { border-bottom-color: #d63031; color: #d63031; }
+
+.image-big {
+  width: 100%;
+  max-width: 500px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin: 15px auto;
+  display: block;
+}
+
+.illustration-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.illustration-item {
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.illustration-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.illustration-item .label {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #2d3436;
+}
+
+.highlight {
+  background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.info-box {
+  background: #e8f4fd;
+  border-left: 5px solid #0984e3;
+  padding: 20px;
+  border-radius: 0 15px 15px 0;
+  margin: 15px 0;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+.warning-box {
+  background: #ffeaa7;
+  border-left: 5px solid #fdcb6e;
+  padding: 20px;
+  border-radius: 0 15px 15px 0;
+  margin: 15px 0;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+.success-box {
+  background: #d4fce4;
+  border-left: 5px solid #00b894;
+  padding: 20px;
+  border-radius: 0 15px 15px 0;
+  margin: 15px 0;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+.game-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.game-option {
+  background: linear-gradient(135deg, #fff, #f8f9fa);
+  border: 3px solid #dfe6e9;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.game-option:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-color: #6c5ce7;
+}
+
+.game-option .game-icon { font-size: 3em; margin-bottom: 10px; }
+.game-option .game-name { font-size: 1.3em; font-weight: 700; color: #2d3436; }
+.game-option .game-desc { font-size: 1em; color: #636e72; margin-top: 5px; }
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #6c5ce7;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+  margin-bottom: 15px;
+}
+
+.back-btn:hover { transform: translateX(-5px); }
+
+.hidden { display: none !important; }
+
+.result-display {
+  font-size: 1.5em;
+  font-weight: 800;
+  text-align: center;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+.word-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.word-tag {
+  padding: 8px 18px;
+  background: #6c5ce7;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.word-tag:hover { transform: scale(1.05); }
+
+.word-tag.selected { background: #00b894; }
+
+.sentence-exercise {
+  background: #fff;
+  border: 3px solid #dfe6e9;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 10px 0;
+  font-size: 1.2em;
+  line-height: 2;
+}
+
+.sentence-exercise .blank {
+  display: inline-block;
+  min-width: 100px;
+  border-bottom: 3px solid #6c5ce7;
+  padding: 2px 10px;
+  margin: 0 5px;
+  text-align: center;
+}
+
+.category-header {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 15px;
+  font-size: 1.5em;
+  font-weight: 700;
+  margin: 20px 0 15px;
+  text-align: center;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .two-column { grid-template-columns: 1fr; }
+}
+
+.weather-icons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.weather-icon {
+  font-size: 4em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.weather-icon:hover { transform: scale(1.2); }
+.weather-icon.selected { transform: scale(1.3); filter: drop-shadow(0 0 10px rgba(0,0,0,0.3)); }
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.activity-card {
+  background: #fff;
+  border: 3px solid #dfe6e9;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.activity-card:hover { border-color: #6c5ce7; transform: scale(1.05); }
+.activity-card.selected { border-color: #00b894; background: #d4fce4; }
+
+.activity-card .act-emoji { font-size: 2.5em; }
+.activity-card .act-label { font-size: 1em; font-weight: 600; margin-top: 5px; }
+
+.postcard-display {
+  background: linear-gradient(135deg, #fff8e1, #fff3cd);
+  border: 3px solid #fdcb6e;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 20px 0;
+  position: relative;
+}
+
+.postcard-display .line {
+  border-bottom: 2px dashed #ddd;
+  margin: 8px 0;
+  min-height: 35px;
+  font-size: 1.2em;
+  color: #636e72;
+  line-height: 2;
+}
+
+.postcard-display .line.filled { color: #2d3436; font-weight: 600; }
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  padding: 10px 15px;
+  margin: 8px 0;
+  background: #fff;
+  border-radius: 10px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checklist li:hover { background: #f8f7ff; }
+.checklist li.checked { background: #d4fce4; }
+.checklist li .check { font-size: 1.5em; }
+
+.word-count {
+  text-align: right;
+  font-size: 0.9em;
+  color: #636e72;
+  margin-top: 5px;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  background: #2d3436;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 8px;
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.9em;
+  z-index: 10;
+}
+
+.tooltip:hover .tooltip-text { visibility: visible; }
+
+.pulse { animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.bounce { animation: bounce 0.5s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.shake { animation: shake 0.5s; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 Spotlight 5 — Unit 7C</h1>
+  <div class="subtitle">🎉 It's Fun! — Это весело!</div>
+  <div class="emoji-row">⛷️ 📖 📺   🏕️ ♂️ ⛳  ☀️</div>
+</div>
+
+<div class="nav-container">
+  <button class="nav-btn active" data-section="vocab" onclick="showSection('vocab')">📝 Словарь</button>
+  <button class="nav-btn" data-section="games" onclick="showSection('games')">🎮 Игры (7)</button>
+  <button class="nav-btn" data-section="pron" onclick="showSection('pron')">🔊 Произношение</button>
+  <button class="nav-btn" data-section="reading" onclick="showSection('reading')">📖 Чтение</button>
+  <button class="nav-btn" data-section="writing" onclick="showSection('writing')">✉️ Письмо</button>
+  <button class="nav-btn" data-section="vpr" onclick="showSection('vpr')"> ВПР</button>
+  <button class="nav-btn" data-section="homework" onclick="showSection('homework')">🏠 Д/З</button>
+</div>
+
+<!-- VOCABULARY SECTION -->
+<div id="vocab" class="section active">
+  <div class="card">
+    <h2>📝 Vocabulary — Словарь: Activities</h2>
+    <p style="text-align:center; font-size:1.3em; color:#636e72; margin-bottom:20px;">
+      Нажми на карточку, чтобы увидеть пример! 🔊 Нажми, чтобы услышать!
+    </p>
+    
+    <div class="info-box">
+      <strong>🌟 Запомни:</strong> В английском языке, когда мы говорим о занятиях и хобби, часто используется конструкция <span class="highlight">go + -ing</span>: go skiing, go camping, go swimming. А для других занятий мы используем <span class="highlight">make, have, read, watch, play</span>.
+    </div>
+
+    <div class="vocab-grid">
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('go skiing', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/11e990cf4-6289-4af4-9610-5036fdbe0044.png" alt="go skiing">
+        <div class="word">go skiing</div>
+        <div class="translation">кататься на лыжах</div>
+        <div class="example">"I love to go skiing in winter!" — Я люблю кататься на лыжах зимой!</div>
+      </div>
+      
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('read a book', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/1d0277762-9e88-4290-ac77-27df1a9c126b.png" alt="read a book">
+        <div class="word">read a book</div>
+        <div class="translation">читать книгу</div>
+        <div class="example">"She likes to read a book before bed." — Она любит читать книгу перед сном.</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('watch TV', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/1ce50d3de-8e0d-4e2d-89b5-2478feff717a.png" alt="watch TV">
+        <div class="word">watch TV</div>
+        <div class="translation">смотреть телевизор</div>
+        <div class="example">"We watch TV in the evening." — Мы смотрим телевизор вечером.</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('make a snowman', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/1037ec826-38a7-4af8-931c-e5b509a5e543.png" alt="make a snowman">
+        <div class="word">make a snowman</div>
+        <div class="translation">лепить снеговика</div>
+        <div class="example">"Let's make a snowman! It's snowing!" — Давай слепим снеговика! Идёт снег!</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('have a picnic', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/1ef79a226-04f7-4b12-8e09-85d1b39f6aed.png" alt="have a picnic">
+        <div class="word">have a picnic</div>
+        <div class="translation">устраивать пикник</div>
+        <div class="example">"We have a picnic in the park every Sunday." — Мы устраиваем пикник в парке каждое воскресенье.</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('go camping', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/1678ff6f7-a63a-4ee3-a295-1389b0305143.png" alt="go camping">
+        <div class="word">go camping</div>
+        <div class="translation">ходить в поход / кемпинг</div>
+        <div class="example">"They go camping in the mountains in summer." — Они ходят в поход в горы летом.</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('go windsurfing', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/139650457-e249-4921-94f1-2d11056fa6d1.png" alt="go windsurfing">
+        <div class="word">go windsurfing</div>
+        <div class="translation">заниматься виндсёрфингом</div>
+        <div class="example">"Dad is windsurfing at the beach!" — Папа занимается виндсёрфингом на пляже!</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('play golf', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/1c64ebc0e-40bc-43d9-b33a-559516b4eac9.png" alt="play golf">
+        <div class="word">play golf</div>
+        <div class="translation">играть в гольф</div>
+        <div class="example">"Tony is playing golf with Steve." — Тони играет в гольф со Стивом.</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('go swimming', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/139db5064-4c94-45dc-8adb-daa75805791a.png" alt="go swimming">
+        <div class="word">go swimming</div>
+        <div class="translation">плавать</div>
+        <div class="example">"Mum is swimming by the pool now." — Мама сейчас плавает у бассейна.</div>
+      </div>
+
+      <div class="vocab-card" onclick="toggleExample(this)">
+        <button class="audio-btn" onclick="speak('sunbathe', event)">🔊</button>
+        <img src="https://image.qwenlm.ai/public_source/0e72b277-24ef-4211-abb4-9dcacaf97ed3/11b16f489-f150-4e4b-abe1-44365e3b2027.png" alt="sunbathe">
+        <div class="word">sunbathe</div>
+        <div class="translation">загорать</div>
+        <div class="example">"I'm sunbathing. It's hot!" — Я загораю. Жарко!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📝 Задание: Выбери правильное слово</h2>
+    <div id="chooseWord"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-success" onclick="checkChooseWord()">✅ Проверить</button>
+      <button class="btn btn-primary" onclick="initChooseWord()">🔄 Заново</button>
+      <div class="score-display" id="chooseScore">Счёт: 0 / 8</div>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES SECTION -->
+<div id="games" class="section">
+  <div class="card">
+    <h2>🎮 7 Игровых Активностей</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Выбери игру и прокачай свои знания!</p>
+    
+    <div class="game-selector" id="gameSelector">
+      <div class="game-option" onclick="startGame(1)">
+        <div class="game-icon">🧩</div>
+        <div class="game-name">Карточки-перевертыши</div>
+        <div class="game-desc">Найди пары «слово — перевод»</div>
+      </div>
+      <div class="game-option" onclick="startGame(2)">
+        <div class="game-icon">🔤</div>
+        <div class="game-name">Собери слово</div>
+        <div class="game-desc">Собери буквы в правильное слово</div>
+      </div>
+      <div class="game-option" onclick="startGame(3)">
+        <div class="game-icon">🏃</div>
+        <div class="game-name">Блиц-викторина</div>
+        <div class="game-desc">Отвечай быстро — 10 секунд на вопрос!</div>
+      </div>
+      <div class="game-option" onclick="startGame(4)">
+        <div class="game-icon">📝</div>
+        <div class="game-name">Заполни пропуски</div>
+        <div class="game-desc">Впиши правильные слова в предложения</div>
+      </div>
+      <div class="game-option" onclick="startGame(5)">
+        <div class="game-icon">🎯</div>
+        <div class="game-name">Крестики-нолики</div>
+        <div class="game-desc">Отвечай правильно, чтобы ставить крестик!</div>
+      </div>
+      <div class="game-option" onclick="startGame(6)">
+        <div class="game-icon">🔗</div>
+        <div class="game-name">Собери предложение</div>
+        <div class="game-desc">Расставь слова в правильном порядке</div>
+      </div>
+      <div class="game-option" onclick="startGame(7)">
+        <div class="game-icon">🏆</div>
+        <div class="game-name">Супер-викторина</div>
+        <div class="game-desc">20 вопросов — покажи, что ты знаешь всё!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game 1: Flashcards -->
+  <div id="game1" class="card hidden">
+    <button class="back-btn" onclick="backToGames()">← Назад к играм</button>
+    <h2>🧩 Карточки-перевертыши</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Найди все пары: слово на английском и его перевод на русском!</p>
+    <div class="score-display" id="game1Score">Пар найдено: 0 / 8</div>
+    <div id="game1Area" class="game-area"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-primary" onclick="initGame1()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Game 2: Word Scramble -->
+  <div id="game2" class="card hidden">
+    <button class="back-btn" onclick="backToGames()">← Назад к играм</button>
+    <h2>🔤 Собери слово</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Нажимай на буквы в правильном порядке, чтобы собрать слово!</p>
+    <div id="game2Prompt" style="text-align:center; font-size:1.5em; font-weight:700; color:#6c5ce7; margin:15px 0;"></div>
+    <div id="game2Slots" class="answer-slots"></div>
+    <div id="game2Letters" class="word-scramble"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-warning" onclick="clearGame2()">🗑️ Очистить</button>
+      <button class="btn btn-success" onclick="checkGame2()">✅ Проверить</button>
+      <button class="btn btn-primary" onclick="nextGame2()">➡️ Следующее</button>
+    </div>
+    <div class="score-display" id="game2Score">Собрано: 0 / 10</div>
+    <div id="game2Feedback" class="feedback"></div>
+  </div>
+
+  <!-- Game 3: Blitz Quiz -->
+  <div id="game3" class="card hidden">
+    <button class="back-btn" onclick="backToGames()">← Назад к играм</button>
+    <h2>🏃 Блиц-викторина</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">У тебя 10 секунд на каждый вопрос! ⏱️</p>
+    <div class="timer-display" id="game3Timer">⏱️ 10</div>
+    <div class="progress-bar"><div class="progress-fill" id="game3Progress"></div></div>
+    <div id="game3Question" style="font-size:1.5em; font-weight:700; text-align:center; margin:20px 0;"></div>
+    <div id="game3Options"></div>
+    <div class="score-display" id="game3Score">Счёт: 0</div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-primary" onclick="initGame3()">🔄 Начать</button>
+    </div>
+  </div>
+
+  <!-- Game 4: Fill in the Blanks -->
+  <div id="game4" class="card hidden">
+    <button class="back-btn" onclick="backToGames()">← Назад к играм</button>
+    <h2>📝 Заполни пропуски</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Впиши правильные слова из словаря урока!</p>
+    <div id="game4Sentences"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-success" onclick="checkGame4()">✅ Проверить</button>
+      <button class="btn btn-primary" onclick="initGame4()">🔄 Заново</button>
+    </div>
+    <div id="game4Feedback" class="feedback"></div>
+  </div>
+
+  <!-- Game 5: Tic-Tac-Toe -->
+  <div id="game5" class="card hidden">
+    <button class="back-btn" onclick="backToGames()">← Назад к играм</button>
+    <h2>🎯 Крестики-нолики</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Ответь правильно, чтобы поставить ❌. Компьютер ставит ⭕!</p>
+    <div class="score-display" id="game5Status">Твой ход! Нажми на клетку.</div>
+    <div id="game5Board" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:350px; margin:20px auto;"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-primary" onclick="initGame5()">🔄 Новая игра</button>
+    </div>
+    <div id="game5Question" class="hidden">
+      <div style="font-size:1.3em; font-weight:700; margin:15px 0;" id="game5QText"></div>
+      <div id="game5QOptions"></div>
+    </div>
+  </div>
+
+  <!-- Game 6: Sentence Builder -->
+  <div id="game6" class="card hidden">
+    <button class="back-btn" onclick="backToGames()">← Назад к играм</button>
+    <h2>🔗 Собери предложение</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Расставь слова в правильном порядке, чтобы получилось предложение!</p>
+    <div id="game6Prompt" style="font-size:1.3em; font-weight:700; text-align:center; color:#6c5ce7; margin:15px 0;"></div>
+    <div id="game6Built" class="built-sentence"></div>
+    <div id="game6Words" class="sentence-builder"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-warning" onclick="clearGame6()">🗑️ Очистить</button>
+      <button class="btn btn-success" onclick="checkGame6()">✅ Проверить</button>
+      <button class="btn btn-primary" onclick="nextGame6()">➡️ Следующее</button>
+    </div>
+    <div class="score-display" id="game6Score">Собрано: 0 / 8</div>
+    <div id="game6Feedback" class="feedback"></div>
+  </div>
+
+  <!-- Game 7: Super Quiz -->
+  <div id="game7" class="card hidden">
+    <button class="back-btn" onclick="backToGames()">← Назад к играм</button>
+    <h2>🏆 Супер-викторина</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">20 вопросов из всего урока! Покажи, что ты настоящий чемпион!</p>
+    <div class="progress-bar"><div class="progress-fill" id="game7Progress"></div></div>
+    <div class="score-display" id="game7QuestionNum">Вопрос 1 / 20</div>
+    <div id="game7Question" style="font-size:1.4em; font-weight:700; text-align:center; margin:20px 0;"></div>
+    <div id="game7Options" class="vpr-options"></div>
+    <div class="score-display" id="game7Score">Счёт: 0 / 20</div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-primary" onclick="initGame7()">🚀 Начать</button>
+    </div>
+    <div id="game7Result" class="hidden"></div>
+  </div>
+</div>
+
+<!-- PRONUNCIATION SECTION -->
+<div id="pron" class="section">
+  <div class="card">
+    <h2>🔊 Pronunciation — Произношение /aʊ/</h2>
+    
+    <div class="info-box">
+      <strong>📌 Звук /aʊ/</strong> — это двойной гласный звук (дифтонг). Он звучит как «ау» в русском языке. Этот звук пишется буквосочетанием <span class="highlight">ow</span> или <span class="highlight">ou</span>.
+      <br><br>
+      <strong>Примеры:</strong><br>
+      🟢 <span class="highlight">ow</span> → down [даун], now [нау], brown [браун], snow [сноу]<br>
+      🟢 <span class="highlight">ou</span> → house [хаус], mouse [маус], out [аут], cloud [клауд]
+    </div>
+
+    <div class="pronunciation-grid">
+      <div class="pron-card" onclick="speak('down')">
+        <div class="pron-word">down</div>
+        <div class="pron-sound">/daʊn/</div>
+      </div>
+      <div class="pron-card" onclick="speak('now')">
+        <div class="pron-word">now</div>
+        <div class="pron-sound">/naʊ/</div>
+      </div>
+      <div class="pron-card" onclick="speak('brown')">
+        <div class="pron-word">brown</div>
+        <div class="pron-sound">/braʊn/</div>
+      </div>
+      <div class="pron-card" onclick="speak('blouse')">
+        <div class="pron-word">blouse</div>
+        <div class="pron-sound">/blaʊs/</div>
+      </div>
+      <div class="pron-card" onclick="speak('house')">
+        <div class="pron-word">house</div>
+        <div class="pron-sound">/haʊs/</div>
+      </div>
+      <div class="pron-card" onclick="speak('mouse')">
+        <div class="pron-word">mouse</div>
+        <div class="pron-sound">/maʊs/</div>
+      </div>
+      <div class="pron-card" onclick="speak('out')">
+        <div class="pron-word">out</div>
+        <div class="pron-sound">/aʊt/</div>
+      </div>
+      <div class="pron-card" onclick="speak('cloud')">
+        <div class="pron-word">cloud</div>
+        <div class="pron-sound">/klaʊd/</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px;">⚡ Упражнение: Найди слова со звуком /aʊ/</h3>
+    <p style="text-align:center; font-size:1.1em; color:#636e72; margin-bottom:15px;">Нажимай на слова, в которых есть звук /aʊ/!</p>
+    <div id="pronExercise" class="word-list"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-success" onclick="checkPron()">✅ Проверить</button>
+      <button class="btn btn-primary" onclick="initPron()">🔄 Заново</button>
+    </div>
+    <div id="pronFeedback" class="feedback"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎤 Произноси правильно!</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Прочитай вслух предложения. Нажми 🔊, чтобы послушать!</p>
+    <div style="display:grid; gap:15px; margin-top:15px;">
+      <div style="background:#f8f7ff; padding:20px; border-radius:15px; display:flex; align-items:center; gap:15px;">
+        <button class="btn btn-info" onclick="speak('I go down the mountain now.')" style="min-width:60px;">🔊</button>
+        <span style="font-size:1.3em;">I go <span class="highlight">down</span> the mountain <span class="highlight">now</span>.</span>
+      </div>
+      <div style="background:#f8f7ff; padding:20px; border-radius:15px; display:flex; align-items:center; gap:15px;">
+        <button class="btn btn-info" onclick="speak('The brown mouse is in the house.')" style="min-width:60px;">🔊</button>
+        <span style="font-size:1.3em;">The <span class="highlight">brown</span> <span class="highlight">mouse</span> is in the <span class="highlight">house</span>.</span>
+      </div>
+      <div style="background:#f8f7ff; padding:20px; border-radius:15px; display:flex; align-items:center; gap:15px;">
+        <button class="btn btn-info" onclick="speak('Go out of the cloud.')" style="min-width:60px;">🔊</button>
+        <span style="font-size:1.3em;">Go <span class="highlight">out</span> of the <span class="highlight">cloud</span>.</span>
+      </div>
+      <div style="background:#f8f7ff; padding:20px; border-radius:15px; display:flex; align-items:center; gap:15px;">
+        <button class="btn btn-info" onclick="speak('She wears a new blouse.')" style="min-width:60px;">🔊</button>
+        <span style="font-size:1.3em;">She wears a new <span class="highlight">blouse</span>.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- READING SECTION -->
+<div id="reading" class="section">
+  <div class="card">
+    <h2>📖 Reading — Чтение открытки</h2>
+    
+    <div class="info-box">
+      <strong>💡 Совет:</strong> Открытка (postcard) — это короткое сообщение, которое люди отправляют друзьям и родным во время путешествия. Обычно на открытке пишут:<br>
+      ✅ Приветствие (Dear... / Hi...)<br>
+      ✅ Где ты находишься<br>
+      ✅ Какая погода<br>
+      ✅ Что ты делаешь<br>
+      ✅ Прощание (See you soon! / Love...)<br>
+      ✅ Адрес отправителя
+    </div>
+
+    <div class="postcard-display">
+      <div style="font-size:2em; text-align:center; margin-bottom:15px;">🏖️🌴☀️</div>
+      <div class="line filled">Dear Grandma and Grandpa,</div>
+      <div class="line filled">Greetings from Greece. We're having a great time here. The hotel's fantastic and the weather's great.</div>
+      <div class="line filled">Dad's windsurfing at the local beach at the moment. Tony's playing golf with Steve. They're enjoying it a lot.</div>
+      <div class="line filled">I'm by the pool now. Mum is swimming and I'm sunbathing. It's fun.</div>
+      <div class="line filled">See you soon.</div>
+      <div class="line filled" style="text-align:right;">Sandra 💕</div>
+      <div style="border-top:2px dashed #ddd; margin-top:20px; padding-top:15px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+        <div style="font-size:1em; color:#636e72;">
+          <strong>Mr and Mrs S Murphy</strong><br>
+          22 Farlan Road<br>
+          Dublin 2<br>
+          Ireland 🇮🇪
+        </div>
+        <div style="font-size:3em;">📮</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>❓ Вопросы к открытке</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Прочитай открытку и ответь на вопросы!</p>
+    
+    <div class="vpr-question">
+      <span class="q-num">1</span>
+      <strong>Where's Sandra staying?</strong> (Где находится Сандра?)
+      <div class="vpr-options" id="readQ1">
+        <div class="vpr-option" onclick="selectReadAnswer(1, this, true)">🏨 In a hotel in Greece</div>
+        <div class="vpr-option" onclick="selectReadAnswer(1, this, false)">🏠 At home in Ireland</div>
+        <div class="vpr-option" onclick="selectReadAnswer(1, this, false)">🏕️ In a tent</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">2</span>
+      <strong>What's the weather like?</strong> (Какая погода?)
+      <div class="vpr-options" id="readQ2">
+        <div class="vpr-option" onclick="selectReadAnswer(2, this, false)">❄️ Cold and snowy</div>
+        <div class="vpr-option" onclick="selectReadAnswer(2, this, true)">☀️ Great / hot and sunny</div>
+        <div class="vpr-option" onclick="selectReadAnswer(2, this, false)">🌧️ Rainy</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">3</span>
+      <strong>What is Dad doing?</strong> (Что делает папа?)
+      <div class="vpr-options" id="readQ3">
+        <div class="vpr-option" onclick="selectReadAnswer(3, this, false)">🏊 Swimming</div>
+        <div class="vpr-option" onclick="selectReadAnswer(3, this, false)">⛳ Playing golf</div>
+        <div class="vpr-option" onclick="selectReadAnswer(3, this, true)">🏄 Windsurfing</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">4</span>
+      <strong>What is Tony doing?</strong> (Что делает Тони?)
+      <div class="vpr-options" id="readQ4">
+        <div class="vpr-option" onclick="selectReadAnswer(4, this, true)">⛳ Playing golf</div>
+        <div class="vpr-option" onclick="selectReadAnswer(4, this, false)">🏄 Windsurfing</div>
+        <div class="vpr-option" onclick="selectReadAnswer(4, this, false)">📖 Reading</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">5</span>
+      <strong>What is Sandra doing?</strong> (Что делает Сандра?)
+      <div class="vpr-options" id="readQ5">
+        <div class="vpr-option" onclick="selectReadAnswer(5, this, false)">🏊 Swimming</div>
+        <div class="vpr-option" onclick="selectReadAnswer(5, this, true)">☀️ Sunbathing by the pool</div>
+        <div class="vpr-option" onclick="selectReadAnswer(5, this, false)">⛷️ Skiing</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">6</span>
+      <strong>Are they enjoying their holiday?</strong> (Им нравится отпуск?)
+      <div class="vpr-options" id="readQ6">
+        <div class="vpr-option" onclick="selectReadAnswer(6, this, true)">✅ Yes, they are! They're having a great time!</div>
+        <div class="vpr-option" onclick="selectReadAnswer(6, this, false)">❌ No, they're bored</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <div class="score-display" id="readScore">Правильных ответов: 0 / 6</div>
+      <button class="btn btn-primary" onclick="resetReading()">🔄 Начать заново</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 Vocabulary в контексте</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Найди в тексте открытки все слова из нашего словаря!</p>
+    <div class="word-list" id="findWords"></div>
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-success" onclick="checkFindWords()">✅ Проверить</button>
+    </div>
+    <div id="findWordsFeedback" class="feedback"></div>
+  </div>
+</div>
+
+<!-- WRITING SECTION -->
+<div id="writing" class="section">
+  <div class="card">
+    <h2>✉️ Writing — Пишем открытку</h2>
+    
+    <div class="info-box">
+      <strong>📝 Как написать открытку:</strong><br><br>
+      <strong>1. Приветствие:</strong> Dear Mum and Dad, / Hi Sarah, / Hello Tom,<br>
+      <strong>2. Откуда пишешь:</strong> Greetings from... / I'm in...<br>
+      <strong>3. Как тебе:</strong> We're having a great time! / It's fantastic!<br>
+      <strong>4. Погода:</strong> The weather is... / It's hot and sunny / It's cold and snowy<br>
+      <strong>5. Что делают:</strong> Dad is... / Mum is... / I am... (используй Present Continuous!)<br>
+      <strong>6. Прощание:</strong> See you soon! / Love, [твое имя]<br>
+      <strong>7. Адрес:</strong> Напиши адрес друга
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Запомни:</strong> Когда описываем, что происходит <strong>сейчас</strong>, используем <span class="highlight">Present Continuous</span>: am/is/are + глагол-ing<br>
+      ✅ I <strong>am sunbathing</strong>. ✅ Dad <strong>is windsurfing</strong>. ✅ Mum <strong>is swimming</strong>.
+    </div>
+
+    <h3>📝 Практика: Составь открытку</h3>
+    <p style="font-size:1.2em; color:#636e72; margin-bottom:15px;">Представь, что ты на каникулах. Напиши открытку другу (около 60 слов)!</p>
+
+    <div class="postcard-template">
+      <div class="stamp">📮</div>
+      <div class="message">
+        <textarea id="postcardText" placeholder="Dear...,
+
+Greetings from...
+
+The weather is...
+
+I'm... My dad is... My mum is...
+
+See you soon!
+Love, ..."></textarea>
+        <div class="word-count">Слов: <span id="wordCount">0</span> / ~60</div>
+      </div>
+      <div class="address">
+        <strong>Адрес друга:</strong><br>
+        <input type="text" placeholder="Имя друга" style="width:100%; padding:8px; border:2px dashed #fdcb6e; border-radius:8px; margin:5px 0; font-family:'Nunito',sans-serif; font-size:1em;"><br>
+        <input type="text" placeholder="Улица, дом" style="width:100%; padding:8px; border:2px dashed #fdcb6e; border-radius:8px; margin:5px 0; font-family:'Nunito',sans-serif; font-size:1em;"><br>
+        <input type="text" placeholder="Город" style="width:100%; padding:8px; border:2px dashed #fdcb6e; border-radius:8px; margin:5px 0; font-family:'Nunito',sans-serif; font-size:1em;"><br>
+        <input type="text" placeholder="Страна" style="width:100%; padding:8px; border:2px dashed #fdcb6e; border-radius:8px; margin:5px 0; font-family:'Nunito',sans-serif; font-size:1em;">
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:15px;">
+      <button class="btn btn-success" onclick="checkPostcard()">✅ Проверить открытку</button>
+    </div>
+    <div id="postcardFeedback" class="feedback"></div>
+
+    <h3 style="margin-top:30px;">📋 Чек-лист для открытки:</h3>
+    <ul class="checklist" id="postcardChecklist">
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Есть приветствие (Dear...)</li>
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Указано место (Greetings from...)</li>
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Описана погода</li>
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Использован Present Continuous</li>
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Описаны занятия семьи</li>
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Есть прощание (See you soon!)</li>
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Около 60 слов</li>
+      <li onclick="toggleCheck(this)"><span class="check">⬜</span> Есть подпись (Love, ...)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- VPR SECTION -->
+<div id="vpr" class="section">
+  <div class="card">
+    <h2>📋 Задания в формате ВПР</h2>
+    <p style="text-align:center; font-size:1.2em; color:#636e72;">Тренируйся в формате Всероссийской проверочной работы!</p>
+
+    <!-- VPR Part A: Reading -->
+    <div class="category-header">📖 Часть А: Чтение и понимание</div>
+    
+    <div class="vpr-question">
+      <span class="q-num">1</span>
+      <strong>Прочитай текст и выбери правильный ответ:</strong><br><br>
+      <em>"It's Saturday. The weather is cold and snowy. Tom and his family are in the mountains. Tom is making a snowman. His sister is reading a book in the hotel. Dad is skiing and Mum is watching TV."</em><br><br>
+      Where is Tom's sister?
+      <div class="vpr-options" id="vprA1">
+        <div class="vpr-option" onclick="selectVPR('vprA1', this, false)">Outside, making a snowman</div>
+        <div class="vpr-option" onclick="selectVPR('vprA1', this, true)">In the hotel, reading</div>
+        <div class="vpr-option" onclick="selectVPR('vprA1', this, false)">In the mountains, skiing</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">2</span>
+      <strong>What is Mum doing?</strong>
+      <div class="vpr-options" id="vprA2">
+        <div class="vpr-option" onclick="selectVPR('vprA2', this, false)">She is skiing.</div>
+        <div class="vpr-option" onclick="selectVPR('vprA2', this, false)">She is making a snowman.</div>
+        <div class="vpr-option" onclick="selectVPR('vprA2', this, true)">She is watching TV.</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">3</span>
+      <strong>What's the weather like?</strong>
+      <div class="vpr-options" id="vprA3">
+        <div class="vpr-option" onclick="selectVPR('vprA3', this, false)">Hot and sunny</div>
+        <div class="vpr-option" onclick="selectVPR('vprA3', this, true)">Cold and snowy</div>
+        <div class="vpr-option" onclick="selectVPR('vprA3', this, false)">Warm and rainy</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">4</span>
+      <strong>Сопоставь предложения (A-D) с занятиями (1-4):</strong><br><br>
+      A. They are sitting on a blanket with a basket of food.<br>
+      B. He is on the water with a big sail.<br>
+      C. They are sitting near a tent and a fire.<br>
+      D. She is in the pool with a rubber ring.<br><br>
+      1. go windsurfing &nbsp; 2. have a picnic &nbsp; 3. go camping &nbsp; 4. go swimming
+      <div class="vpr-options" id="vprA4">
+        <div class="vpr-option" onclick="selectVPR('vprA4', this, true)">A-2, B-1, C-3, D-4</div>
+        <div class="vpr-option" onclick="selectVPR('vprA4', this, false)">A-3, B-2, C-1, D-4</div>
+        <div class="vpr-option" onclick="selectVPR('vprA4', this, false)">A-2, B-4, C-3, D-1</div>
+      </div>
+    </div>
+
+    <!-- VPR Part B: Vocabulary -->
+    <div class="category-header">📝 Часть Б: Словарный запас</div>
+
+    <div class="vpr-question">
+      <span class="q-num">5</span>
+      <strong>Какое слово лишнее?</strong>
+      <div class="vpr-options" id="vprB1">
+        <div class="vpr-option" onclick="selectVPR('vprB1', this, false)">go skiing</div>
+        <div class="vpr-option" onclick="selectVPR('vprB1', this, true)">read a book</div>
+        <div class="vpr-option" onclick="selectVPR('vprB1', this, false)">go camping</div>
+        <div class="vpr-option" onclick="selectVPR('vprB1', this, false)">go swimming</div>
+      </div>
+      <div class="info-box" style="margin-top:10px;">💡 Подсказка: подумай, какой глагол используется — go или другой.</div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">6</span>
+      <strong>Вставь правильное слово: "It's cold and snowy. Let's ____ a snowman!"</strong>
+      <div class="vpr-options" id="vprB2">
+        <div class="vpr-option" onclick="selectVPR('vprB2', this, false)">go</div>
+        <div class="vpr-option" onclick="selectVPR('vprB2', this, true)">make</div>
+        <div class="vpr-option" onclick="selectVPR('vprB2', this, false)">have</div>
+        <div class="vpr-option" onclick="selectVPR('vprB2', this, false)">play</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">7</span>
+      <strong>Какое слово написано правильно?</strong>
+      <div class="vpr-options" id="vprB3">
+        <div class="vpr-option" onclick="selectVPR('vprB3', this, true)">windsurfing</div>
+        <div class="vpr-option" onclick="selectVPR('vprB3', this, false)">windsurffing</div>
+        <div class="vpr-option" onclick="selectVPR('vprB3', this, false)">windserfing</div>
+        <div class="vpr-option" onclick="selectVPR('vprB3', this, false)">windsurfink</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">8</span>
+      <strong>Выбери правильный перевод: "We usually go camping when it is hot."</strong>
+      <div class="vpr-options" id="vprB4">
+        <div class="vpr-option" onclick="selectVPR('vprB4', this, true)">Мы обычно ходим в поход, когда жарко.</div>
+        <div class="vpr-option" onclick="selectVPR('vprB4', this, false)">Мы иногда читаем книги, когда холодно.</div>
+        <div class="vpr-option" onclick="selectVPR('vprB4', this, false)">Мы всегда плаваем, когда тепло.</div>
+      </div>
+    </div>
+
+    <!-- VPR Part C: Grammar -->
+    <div class="category-header">📐 Часть В: Грамматика</div>
+
+    <div class="vpr-question">
+      <span class="q-num">9</span>
+      <strong>Выбери правильную форму глагола: "Dad ___ windsurfing at the moment."</strong>
+      <div class="vpr-options" id="vprC1">
+        <div class="vpr-option" onclick="selectVPR('vprC1', this, false)">go</div>
+        <div class="vpr-option" onclick="selectVPR('vprC1', this, false)">goes</div>
+        <div class="vpr-option" onclick="selectVPR('vprC1', this, true)">is</div>
+        <div class="vpr-option" onclick="selectVPR('vprC1', this, false)">are</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">10</span>
+      <strong>Выбери правильное предложение:</strong>
+      <div class="vpr-options" id="vprC2">
+        <div class="vpr-option" onclick="selectVPR('vprC2', this, true)">I'm sunbathing by the pool now.</div>
+        <div class="vpr-option" onclick="selectVPR('vprC2', this, false)">I sunbath by the pool now.</div>
+        <div class="vpr-option" onclick="selectVPR('vprC2', this, false)">I am sunbath by the pool now.</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">11</span>
+      <strong>Поставь слова в правильном порядке: "great / time / having / a / We're / here"</strong>
+      <div class="vpr-options" id="vprC3">
+        <div class="vpr-option" onclick="selectVPR('vprC3', this, true)">We're having a great time here.</div>
+        <div class="vpr-option" onclick="selectVPR('vprC3', this, false)">We're a having great time here.</div>
+        <div class="vpr-option" onclick="selectVPR('vprC3', this, false)">Having we're a great time here.</div>
+      </div>
+    </div>
+
+    <div class="vpr-question">
+      <span class="q-num">12</span>
+      <strong>Какое утверждение НЕВЕРНО?</strong>
+      <div class="vpr-options" id="vprC4">
+        <div class="vpr-option" onclick="selectVPR('vprC4', this, false)">"We usually go camping when it is hot." — верно</div>
+        <div class="vpr-option" onclick="selectVPR('vprC4', this, true)">"We usually go camping when it snows." — верно</div>
+        <div class="vpr-option" onclick="selectVPR('vprC4', this, false)">"It's cold. Let's make a snowman." — верно</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+      <button class="btn btn-success" onclick="checkAllVPR()">✅ Проверить все ответы</button>
+      <button class="btn btn-primary" onclick="resetVPR()">🔄 Начать заново</button>
+      <div class="score-display" id="vprTotalScore">Результат ВПР: 0 / 12</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOMEWORK SECTION -->
+<div id="homework" class="section">
+  <div class="card">
+    <h2>🏠 Домашнее задание — 3 уровня сложности</h2>
+    <p style="text-align:center; font-size:1.3em; color:#636e72; margin-bottom:20px;">Выбери свой уровень! Ты можешь выполнить задание любого уровня.</p>
+
+    <div class="homework-card easy">
+      <span class="level-badge">⭐ Уровень 1 — Легкий</span>
+      <h3 style="color:#00b894;">Основы: Знание слов</h3>
+      <ol style="font-size:1.15em; line-height:2.2; padding-left:20px;">
+        <li>Выучи 10 новых слов из урока. Напиши каждое слово 3 раза и его перевод.</li>
+        <li>Нарисуй 5 картинок к словам: go skiing, read a book, make a snowman, have a picnic, go camping. Подпиши их по-английски.</li>
+        <li>Заполни пропуски: 
+          <br>a) It's cold. Let's ____ a snowman. (make/go)
+          <br>b) We ____ camping in summer. (go/play)
+          <br>c) She likes to ____ a book. (read/watch)
+        </li>
+        <li>Напиши 5 предложений о том, что ты любишь делать, используя слова из урока. Например: "I like to read a book."</li>
+        <li>Найди и выпиши 5 слов со звуком /aʊ/ из учебника или любых книг.</li>
+      </ol>
+      <div class="success-box" style="margin-top:15px;">
+        💡 <strong>Совет:</strong> Сделай карточки со словами — с одной стороны слово по-английски, с другой — перевод и картинка. Проверяй себя каждый день!
+      </div>
+    </div>
+
+    <div class="homework-card medium">
+      <span class="level-badge">⭐⭐ Уровень 2 — Средний</span>
+      <h3 style="color:#fdcb6e;">Углубление: Грамматика и чтение</h3>
+      <ol style="font-size:1.15em; line-height:2.2; padding-left:20px;">
+        <li>Составь таблицу: в левом столбце — слова с go (go skiing, go camping...), в правом — остальные (read a book, watch TV...). Добавь по 2 своих примера в каждую группу.</li>
+        <li>Напиши 8 предложений в Present Continuous, описывая, что делает твоя семья прямо сейчас. Например: "My mum is cooking dinner now."</li>
+        <li>Прочитай текст и ответь на вопросы (3-4 вопроса напиши сам):<br>
+          <em>"It is Sunday. The Smith family is on holiday in Spain. It is hot and sunny. Mr Smith is playing golf. Mrs Smith is swimming in the sea. The children are having a picnic on the beach."</em>
+        </li>
+        <li>Напиши открытку (около 60 слов) о своём воображаемом отпуске. Используй: приветствие, место, погоду, занятия семьи, прощание.</li>
+        <li>Найди 10 слов со звуком /aʊ/ и запиши их с транскрипцией. Составь 3 предложения с этими словами.</li>
+      </ol>
+      <div class="success-box" style="margin-top:15px;">
+        💡 <strong>Совет:</strong> Попробуй рассказать о своём отпуске вслух на английском, используя Present Continuous! Запиши себя на диктофон и послушай.
+      </div>
+    </div>
+
+    <div class="homework-card hard">
+      <span class="level-badge">⭐⭐⭐ Уровень 3 — Сложный</span>
+      <h3 style="color:#d63031;">Продвинутый: Творчество и анализ</h3>
+      <ol style="font-size:1.15em; line-height:2.2; padding-left:20px;">
+        <li>Напиши рассказ (100-120 слов) о идеальном дне каникул. Используй как минимум 8 слов из урока и Present Continuous. Опиши погоду, занятия каждого члена семьи, свои чувства.</li>
+        <li>Составь кроссворд из 10 слов урока. Напиши определения (clues) на английском языке. Например: "Activity you do in snow" → snowman.</li>
+        <li>Сравни зимние и летние каникулы. Напиши 6-8 предложений, используя слова: <em>but, because, while, also</em>. Например: "In winter I can go skiing, but in summer I can go swimming."</li>
+        <li>Исследование: найди информацию о 3 необычных видах отдыха в разных странах. Опиши каждый (3-4 предложения). Например: "In Japan people can..."</li>
+        <li>Напиши диалог (8-10 реплик) между двумя друзьями, которые обсуждают свои планы на каникулы. Используй вопросы: "What are you doing...?" "Where are you going...?"</li>
+        <li>Составь презентацию (5-7 слайдов на бумаге) "My Dream Holiday": где, когда, с кем, погода, занятия, почему именно это место.</li>
+      </ol>
+      <div class="warning-box" style="margin-top:15px;">
+        ⚠️ <strong>Внимание:</strong> Для уровня 3 проверяется не только знание слов, но и умение использовать грамматику, связную речь и творческий подход!
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:25px; padding:20px; background:linear-gradient(135deg,#6c5ce7,#a29bfe); border-radius:20px; color:#fff;">
+      <div style="font-size:2em;">🎬</div>
+      <h3 style="color:#fff;">Бонусное задание для всех!</h3>
+      <p style="font-size:1.2em; margin-top:10px;">Сними короткое видео (30-60 секунд), где ты рассказываешь о своих хобби на английском, используя слова из урока. Используй Present Continuous! 🎥</p>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+
+<script>
+// ============ NAVIGATION ============
+function showSection(sectionId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+  document.querySelector(`.nav-btn[data-section="${sectionId}"]`).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ============ VOCABULARY ============
+function toggleExample(card) {
+  card.classList.toggle('show-example');
+}
+
+function speak(text, event) {
+  if(event) event.stopPropagation();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.8;
+  speechSynthesis.speak(utterance);
+}
+
+// ============ CHOOSE WORD ============
+let chooseWordData = [];
+let chooseWordScore = 0;
+
+function initChooseWord() {
+  const questions = [
+    {q: "It's cold and snowy. Let's ____ a snowman!", options: ["make", "go", "have", "play"], answer: 0},
+    {q: "We usually ____ camping when it is hot.", options: ["play", "make", "go", "read"], answer: 2},
+    {q: "She likes to ____ a book before bed.", options: ["watch", "read", "make", "go"], answer: 1},
+    {q: "Dad is ____ at the local beach.", options: ["swimming", "windsurfing", "skiing", "sunbathing"], answer: 1},
+    {q: "Tony is ____ golf with Steve.", options: ["going", "making", "having", "playing"], answer: 3},
+    {q: "Mum is ____ by the pool.", options: ["sunbathing", "swimming", "skiing", "reading"], answer: 1},
+    {q: "I'm ____ by the pool. It's hot!", options: ["camping", "skiing", "sunbathing", "reading"], answer: 2},
+    {q: "We ____ a picnic in the park every Sunday.", options: ["go", "make", "have", "play"], answer: 2}
+  ];
+  
+  chooseWordData = questions;
+  chooseWordScore = 0;
+  document.getElementById('chooseScore').textContent = 'Счёт: 0 / 8';
+  
+  const container = document.getElementById('chooseWord');
+  container.innerHTML = '';
+  
+  questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'vpr-question';
+    div.innerHTML = `<span class="q-num">${qi+1}</span> <strong>${q.q}</strong>
+      <div class="vpr-options" data-qi="${qi}">
+        ${q.options.map((opt, oi) => `<div class="vpr-option" onclick="selectChooseWord(${qi}, ${oi}, this)">${opt}</div>`).join('')}
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function selectChooseWord(qi, oi, el) {
+  const options = el.parentElement.querySelectorAll('.vpr-option');
+  options.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  el.dataset.chosen = oi;
+}
+
+function checkChooseWord() {
+  let score = 0;
+  chooseWordData.forEach((q, qi) => {
+    const container = document.querySelector(`.vpr-options[data-qi="${qi}"]`);
+    const selected = container.querySelector('.selected');
+    const options = container.querySelectorAll('.vpr-option');
+    
+    options.forEach((opt, oi) => {
+      if(oi === q.answer) opt.classList.add('correct-answer');
+      else opt.classList.remove('correct-answer');
+    });
+    
+    if(selected && parseInt(selected.dataset.chosen) === q.answer) {
+      score++;
+    }
+  });
+  
+  chooseWordScore = score;
+  document.getElementById('chooseScore').textContent = `Счёт: ${score} / 8`;
+  
+  if(score === 8) {
+    showConfetti();
+  }
+}
+
+// ============ GAMES ============
+function startGame(num) {
+  document.getElementById('gameSelector').classList.add('hidden');
+  for(let i = 1; i <= 7; i++) {
+    document.getElementById(`game${i}`).classList.toggle('hidden', i !== num);
+  }
+  
+  switch(num) {
+    case 1: initGame1(); break;
+    case 2: initGame2(); break;
+    case 3: initGame3(); break;
+    case 4: initGame4(); break;
+    case 5: initGame5(); break;
+    case 6: initGame6(); break;
+    case 7: initGame7(); break;
+  }
+}
+
+function backToGames() {
+  for(let i = 1; i <= 7; i++) {
+    document.getElementById(`game${i}`).classList.add('hidden');
+  }
+  document.getElementById('gameSelector').classList.remove('hidden');
+  if(game3Timer) clearInterval(game3Timer);
+}
+
+// GAME 1: Flashcards
+let game1Cards = [];
+let game1Flipped = [];
+let game1Matched = 0;
+
+function initGame1() {
+  const pairs = [
+    {en: '⛷️ go skiing', ru: 'кататься на лыжах'},
+    {en: '📖 read a book', ru: 'читать книгу'},
+    {en: '📺 watch TV', ru: 'смотреть телевизор'},
+    {en: '⛄ make a snowman', ru: 'лепить снеговика'},
+    {en: '🧺 have a picnic', ru: 'устраивать пикник'},
+    {en: '🏕️ go camping', ru: 'ходить в поход'},
+    {en: '🏄 go windsurfing', ru: 'виндсёрфинг'},
+    {en: '☀️ sunbathe', ru: 'загорать'}
+  ];
+  
+  game1Cards = [];
+  game1Flipped = [];
+  game1Matched = 0;
+  document.getElementById('game1Score').textContent = 'Пар найдено: 0 / 8';
+  
+  pairs.forEach((p, i) => {
+    game1Cards.push({text: p.en, pairId: i, flipped: false, matched: false});
+    game1Cards.push({text: p.ru, pairId: i, flipped: false, matched: false});
+  });
+  
+  for(let i = game1Cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [game1Cards[i], game1Cards[j]] = [game1Cards[j], game1Cards[i]];
+  }
+  
+  renderGame1();
+}
+
+function renderGame1() {
+  const area = document.getElementById('game1Area');
+  area.innerHTML = '';
+  game1Cards.forEach((card, idx) => {
+    const div = document.createElement('div');
+    div.className = 'game-card' + (card.matched ? ' matched' : '') + (card.flipped ? ' flipped' : '');
+    div.textContent = card.flipped || card.matched ? card.text : '❓';
+    div.onclick = () => flipGame1Card(idx, div);
+    area.appendChild(div);
+  });
+}
+
+function flipGame1Card(idx, el) {
+  if(game1Cards[idx].matched || game1Cards[idx].flipped) return;
+  if(game1Flipped.length >= 2) return;
+  
+  game1Cards[idx].flipped = true;
+  game1Flipped.push(idx);
+  renderGame1();
+  
+  if(game1Flipped.length === 2) {
+    const [a, b] = game1Flipped;
+    if(game1Cards[a].pairId === game1Cards[b].pairId) {
+      game1Cards[a].matched = true;
+      game1Cards[b].matched = true;
+      game1Matched++;
+      document.getElementById('game1Score').textContent = `Пар найдено: ${game1Matched} / 8`;
+      
+      if(game1Matched === 8) {
+        setTimeout(() => {
+          showConfetti();
+        }, 500);
+      }
+      game1Flipped = [];
+      renderGame1();
+    } else {
+      setTimeout(() => {
+        game1Cards[a].flipped = false;
+        game1Cards[b].flipped = false;
+        game1Flipped = [];
+        renderGame1();
+      }, 1000);
+    }
+  }
+}
+
+// GAME 2: Word Scramble
+const game2Words = [
+  {word: 'SKIING', hint: '⛷️ Кататься на лыжах'},
+  {word: 'CAMPING', hint: '🏕️ Ходить в поход'},
+  {word: 'SWIMMING', hint: '🏊 Плавать'},
+  {word: 'PICNIC', hint: '🧺 Пикник'},
+  {word: 'SNOWMAN', hint: '⛄ Снеговик'},
+  {word: 'WINDSURFING', hint: '🏄 Виндсёрфинг'},
+  {word: 'SUNBATHE', hint: '☀️ Загорать'},
+  {word: 'BOOK', hint: '📖 Книга'},
+  {word: 'GOLF', hint: '⛳ Гольф'},
+  {word: 'WEATHER', hint: '🌤️ Погода'}
+];
+
+let game2Current = 0;
+let game2Score = 0;
+let game2Answer = [];
+
+function initGame2() {
+  game2Current = 0;
+  game2Score = 0;
+  game2Answer = [];
+  document.getElementById('game2Score').textContent = 'Собрано: 0 / 10';
+  showGame2Word();
+}
+
+function showGame2Word() {
+  if(game2Current >= game2Words.length) {
+    document.getElementById('game2Prompt').textContent = '🎉 Все слова собраны!';
+    showConfetti();
+    return;
+  }
+  
+  const wordObj = game2Words[game2Current];
+  document.getElementById('game2Prompt').textContent = wordObj.hint;
+  game2Answer = [];
+  
+  const letters = wordObj.word.split('');
+  const shuffled = [...letters];
+  for(let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  
+  const slotsDiv = document.getElementById('game2Slots');
+  slotsDiv.innerHTML = '';
+  for(let i = 0; i < letters.length; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'answer-slot';
+    slot.dataset.idx = i;
+    slot.onclick = () => removeGame2Letter(i, slot);
+    slotsDiv.appendChild(slot);
+  }
+  
+  const lettersDiv = document.getElementById('game2Letters');
+  lettersDiv.innerHTML = '';
+  shuffled.forEach((letter, i) => {
+    const div = document.createElement('div');
+    div.className = 'scramble-letter';
+    div.textContent = letter;
+    div.onclick = () => addGame2Letter(letter, div);
+    lettersDiv.appendChild(div);
+  });
+  
+  document.getElementById('game2Feedback').className = 'feedback';
+}
+
+function addGame2Letter(letter, el) {
+  if(game2Answer.length >= game2Words[game2Current].word.length) return;
+  
+  game2Answer.push(letter);
+  el.classList.add('used');
+  
+  const slots = document.querySelectorAll('#game2Slots .answer-slot');
+  const slotIdx = game2Answer.length - 1;
+  if(slots[slotIdx]) {
+    slots[slotIdx].textContent = letter;
+    slots[slotIdx].classList.add('filled');
+  }
+}
+
+function removeGame2Letter(idx, el) {
+  if(idx >= game2Answer.length) return;
+  const letter = game2Answer[idx];
+  game2Answer.splice(idx, 1);
+  
+  const slots = document.querySelectorAll('#game2Slots .answer-slot');
+  slots.forEach((slot, i) => {
+    if(i >= game2Answer.length) {
+      slot.textContent = '';
+      slot.classList.remove('filled');
+    }
+  });
+  
+  const letters = document.querySelectorAll('#game2Letters .scramble-letter');
+  for(const l of letters) {
+    if(l.textContent === letter && l.classList.contains('used')) {
+      l.classList.remove('used');
+      break;
+    }
+  }
+}
+
+function clearGame2() {
+  game2Answer = [];
+  const slots = document.querySelectorAll('#game2Slots .answer-slot');
+  slots.forEach(s => { s.textContent = ''; s.classList.remove('filled'); });
+  const letters = document.querySelectorAll('#game2Letters .scramble-letter');
+  letters.forEach(l => l.classList.remove('used'));
+}
+
+function checkGame2() {
+  const correct = game2Words[game2Current].word;
+  const answer = game2Answer.join('');
+  const fb = document.getElementById('game2Feedback');
+  
+  if(answer === correct) {
+    game2Score++;
+    document.getElementById('game2Score').textContent = `Собрано: ${game2Score} / 10`;
+    fb.className = 'feedback show success';
+    fb.textContent = '✅ Правильно!';
+    speak(correct.toLowerCase());
+  } else {
+    fb.className = 'feedback show error';
+    fb.textContent = `❌ Неправильно. Правильный ответ: ${correct}`;
+  }
+}
+
+function nextGame2() {
+  game2Current++;
+  showGame2Word();
+}
+
+// GAME 3: Blitz Quiz
+let game3Timer = null;
+let game3TimeLeft = 10;
+let game3Score = 0;
+let game3Current = 0;
+
+const game3Questions = [
+  {q: "Как по-английски «кататься на лыжах»?", options: ["go skiing", "go swimming", "go camping", "go surfing"], answer: 0},
+  {q: "Что значит «make a snowman»?", options: ["лепить снеговика", "кататься на лыжах", "смотреть телевизор", "читать книгу"], answer: 0},
+  {q: "Какое слово со звуком /aʊ/?", options: ["down", "sun", "book", "read"], answer: 0},
+  {q: "«We usually go camping when it is...»", options: ["hot", "cold", "snowy", "rainy"], answer: 0},
+  {q: "Что делает Сандра по открытке?", options: ["sunbathing", "swimming", "skiing", "reading"], answer: 0},
+  {q: "Как по-английски «загорать»?", options: ["sunbathe", "swim", "ski", "camp"], answer: 0},
+  {q: "«Tony is ____ golf»", options: ["playing", "going", "making", "having"], answer: 0},
+  {q: "Какое время используется в «Dad is windsurfing»?", options: ["Present Continuous", "Past Simple", "Future Simple", "Present Simple"], answer: 0},
+  {q: "«Greetings from...» — это...", options: ["приветствие из...", "прощание", "погода", "занятие"], answer: 0},
+  {q: "Как по-английски «пикник»?", options: ["picnic", "camping", "snowman", "golf"], answer: 0},
+  {q: "«I'm by the pool ____»", options: ["now", "yesterday", "tomorrow", "never"], answer: 0},
+  {q: "Какое слово НЕ относится к зимним занятиям?", options: ["go swimming", "make a snowman", "go skiing", "watch TV"], answer: 0}
+];
+
+function initGame3() {
+  game3Current = 0;
+  game3Score = 0;
+  document.getElementById('game3Score').textContent = 'Счёт: 0';
+  showGame3Question();
+}
+
+function showGame3Question() {
+  if(game3Current >= game3Questions.length) {
+    clearInterval(game3Timer);
+    document.getElementById('game3Question').textContent = `🏆 Игра окончена! Твой счёт: ${game3Score} / ${game3Questions.length}`;
+    document.getElementById('game3Options').innerHTML = '';
+    document.getElementById('game3Timer').textContent = '⏱️ 🏆';
+    if(game3Score >= 10) showConfetti();
+    return;
+  }
+  
+  const q = game3Questions[game3Current];
+  document.getElementById('game3Question').textContent = q.q;
+  document.getElementById('game3Progress').style.width = `${(game3Current / game3Questions.length) * 100}%`;
+  
+  const optDiv = document.getElementById('game3Options');
+  optDiv.innerHTML = '';
+  
+  const optIndices = q.options.map((_, i) => i);
+  for(let i = optIndices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [optIndices[i], optIndices[j]] = [optIndices[j], optIndices[i]];
+  }
+  
+  optIndices.forEach(oi => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = q.options[oi];
+    btn.onclick = () => answerGame3(oi === q.answer, btn, q.options[q.answer]);
+    optDiv.appendChild(btn);
+  });
+  
+  game3TimeLeft = 10;
+  document.getElementById('game3Timer').textContent = `⏱️ ${game3TimeLeft}`;
+  clearInterval(game3Timer);
+  game3Timer = setInterval(() => {
+    game3TimeLeft--;
+    document.getElementById('game3Timer').textContent = `⏱️ ${game3TimeLeft}`;
+    if(game3TimeLeft <= 0) {
+      clearInterval(game3Timer);
+      game3Current++;
+      showGame3Question();
+    }
+  }, 1000);
+}
+
+function answerGame3(correct, btn, correctAnswer) {
+  clearInterval(game3Timer);
+  
+  if(correct) {
+    btn.classList.add('correct');
+    game3Score++;
+    document.getElementById('game3Score').textContent = `Счёт: ${game3Score}`;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('#game3Options .quiz-option').forEach(b => {
+      if(b.textContent === correctAnswer) b.classList.add('correct');
+    });
+  }
+  
+  setTimeout(() => {
+    game3Current++;
+    showGame3Question();
+  }, 1500);
+}
+
+// GAME 4: Fill in the Blanks
+const game4Data = [
+  {sentence: "It's cold and snowy. Let's ___ a snowman!", answer: "make", hint: "лепить"},
+  {sentence: "We usually go ___ when it is hot.", answer: "camping", hint: "в поход"},
+  {sentence: "She likes to ___ a book before bed.", answer: "read", hint: "читать"},
+  {sentence: "Dad is ___ at the beach.", answer: "windsurfing", hint: "виндсёрфинг"},
+  {sentence: "Mum is ___ in the pool.", answer: "swimming", hint: "плавание"},
+  {sentence: "I'm ___ by the pool. It's hot!", answer: "sunbathing", hint: "загар"},
+  {sentence: "Tony is ___ golf with Steve.", answer: "playing", hint: "игра"},
+  {sentence: "The hotel's ___ and the weather's great.", answer: "fantastic", hint: "фантастический"}
+];
+
+function initGame4() {
+  const container = document.getElementById('game4Sentences');
+  container.innerHTML = '';
+  
+  game4Data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'sentence-exercise';
+    const parts = item.sentence.split('___');
+    div.innerHTML = `<span class="q-num">${i+1}</span> ${parts[0]}<span class="fill-blank"><input type="text" data-answer="${item.answer}" placeholder="${item.hint}"></span>${parts[1] || ''}`;
+    container.appendChild(div);
+  });
+  
+  document.getElementById('game4Feedback').className = 'feedback';
+}
+
+function checkGame4() {
+  const inputs = document.querySelectorAll('.fill-blank input');
+  let correct = 0;
+  
+  inputs.forEach(input => {
+    const parent = input.parentElement;
+    if(input.value.trim().toLowerCase() === input.dataset.answer.toLowerCase()) {
+      parent.classList.add('correct');
+      parent.classList.remove('wrong');
+      correct++;
+    } else {
+      parent.classList.add('wrong');
+      parent.classList.remove('correct');
+    }
+  });
+  
+  const fb = document.getElementById('game4Feedback');
+  if(correct === game4Data.length) {
+    fb.className = 'feedback show success';
+    fb.textContent = `🎉 Все ${correct} ответов правильные!`;
+    showConfetti();
+  } else {
+    fb.className = 'feedback show error';
+    fb.textContent = `Правильно: ${correct} из ${game4Data.length}`;
+  }
+}
+
+// GAME 5: Tic-Tac-Toe
+let game5Board = ['', '', '', '', '', '', '', '', ''];
+let game5Turn = 'X';
+let game5GameOver = false;
+
+const game5Questions = [
+  {q: "go skiing = ?", options: ["кататься на лыжах", "плавать", "загорать"], answer: 0},
+  {q: "make a snowman = ?", options: ["строить дом", "лепить снеговика", "устраивать пикник"], answer: 1},
+  {q: "have a picnic = ?", options: ["ходить в поход", "читать книгу", "устраивать пикник"], answer: 2},
+  {q: "go camping = ?", options: ["ходить в поход", "смотреть ТВ", "играть в гольф"], answer: 0},
+  {q: "watch TV = ?", options: ["читать", "смотреть телевизор", "слушать"], answer: 1},
+  {q: "read a book = ?", options: ["писать", "рисовать", "читать книгу"], answer: 2},
+  {q: "play golf = ?", options: ["играть в гольф", "кататься на лыжах", "плавать"], answer: 0},
+  {q: "sunbathe = ?", options: ["купаться", "загорать", "бегать"], answer: 1},
+  {q: "go windsurfing = ?", options: ["кататься на лыжах", "загорать", "виндсёрфинг"], answer: 2}
+];
+
+function initGame5() {
+  game5Board = ['', '', '', '', '', '', '', '', ''];
+  game5Turn = 'X';
+  game5GameOver = false;
+  document.getElementById('game5Status').textContent = 'Твой ход! Нажми на клетку.';
+  document.getElementById('game5Question').classList.add('hidden');
+  renderGame5Board();
+}
+
+function renderGame5Board() {
+  const board = document.getElementById('game5Board');
+  board.innerHTML = '';
+  game5Board.forEach((cell, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'aspect-ratio:1; background:#fff; border:3px solid #dfe6e9; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:2.5em; font-weight:800; cursor:pointer; transition:all 0.3s;';
+    div.textContent = cell;
+    div.style.color = cell === 'X' ? '#6c5ce7' : '#d63031';
+    div.onclick = () => placeGame5(i);
+    if(cell) div.style.cursor = 'default';
+    board.appendChild(div);
+  });
+}
+
+function placeGame5(idx) {
+  if(game5Board[idx] || game5GameOver || game5Turn !== 'X') return;
+  
+  const q = game5Questions[Math.floor(Math.random() * game5Questions.length)];
+  const qDiv = document.getElementById('game5Question');
+  qDiv.classList.remove('hidden');
+  document.getElementById('game5QText').textContent = q.q;
+  
+  const optDiv = document.getElementById('game5QOptions');
+  optDiv.innerHTML = '';
+  q.options.forEach((opt, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      qDiv.classList.add('hidden');
+      if(oi === q.answer) {
+        game5Board[idx] = 'X';
+        renderGame5Board();
+        if(checkGame5Win('X')) {
+          document.getElementById('game5Status').textContent = '🎉 Ты победил!';
+          game5GameOver = true;
+          showConfetti();
+        } else if(game5Board.every(c => c)) {
+          document.getElementById('game5Status').textContent = '🤝 Ничья!';
+          game5GameOver = true;
+        } else {
+          game5Turn = 'O';
+          document.getElementById('game5Status').textContent = 'Ход компьютера...';
+          setTimeout(game5ComputerMove, 1000);
+        }
+      } else {
+        document.getElementById('game5Status').textContent = '❌ Неправильно! Пропускаешь ход.';
+        game5Turn = 'O';
+        setTimeout(game5ComputerMove, 1000);
+      }
+    };
+    optDiv.appendChild(btn);
+  });
+}
+
+function game5ComputerMove() {
+  if(game5GameOver) return;
+  
+  let move = -1;
+  
+  for(let i = 0; i < 9; i++) {
+    if(!game5Board[i]) {
+      game5Board[i] = 'O';
+      if(checkGame5Win('O')) { move = i; break; }
+      game5Board[i] = '';
+    }
+  }
+  
+  if(move === -1) {
+    for(let i = 0; i < 9; i++) {
+      if(!game5Board[i]) {
+        game5Board[i] = 'X';
+        if(checkGame5Win('X')) { move = i; game5Board[i] = 'O'; break; }
+        game5Board[i] = '';
+      }
+    }
+  }
+  
+  if(move === -1) {
+    const empty = game5Board.map((c, i) => c ? -1 : i).filter(i => i >= 0);
+    move = empty[Math.floor(Math.random() * empty.length)];
+    game5Board[move] = 'O';
+  }
+  
+  renderGame5Board();
+  
+  if(checkGame5Win('O')) {
+    document.getElementById('game5Status').textContent = '😔 Компьютер победил!';
+    game5GameOver = true;
+  } else if(game5Board.every(c => c)) {
+    document.getElementById('game5Status').textContent = '🤝 Ничья!';
+    game5GameOver = true;
+  } else {
+    game5Turn = 'X';
+    document.getElementById('game5Status').textContent = 'Твой ход! Нажми на клетку.';
+  }
+}
+
+function checkGame5Win(player) {
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  return wins.some(([a,b,c]) => game5Board[a] === player && game5Board[b] === player && game5Board[c] === player);
+}
+
+// GAME 6: Sentence Builder
+const game6Sentences = [
+  {words: ["We're", "having", "a", "great", "time", "here"], correct: "We're having a great time here", hint: "Нам здесь здорово!"},
+  {words: ["Dad's", "windsurfing", "at", "the", "local", "beach"], correct: "Dad's windsurfing at the local beach", hint: "Папа занимается виндсёрфингом на местном пляже"},
+  {words: ["I'm", "sunbathing", "by", "the", "pool", "now"], correct: "I'm sunbathing by the pool now", hint: "Я загораю у бассейна сейчас"},
+  {words: ["Mum", "is", "swimming", "in", "the", "sea"], correct: "Mum is swimming in the sea", hint: "Мама плавает в море"},
+  {words: ["Tony", "is", "playing", "golf", "with", "Steve"], correct: "Tony is playing golf with Steve", hint: "Тони играет в гольф со Стивом"},
+  {words: ["The", "hotel's", "fantastic", "and", "the", "weather's", "great"], correct: "The hotel's fantastic and the weather's great", hint: "Отель фантастический и погода отличная"},
+  {words: ["We", "usually", "go", "camping", "when", "it", "is", "hot"], correct: "We usually go camping when it is hot", hint: "Мы обычно ходим в поход, когда жарко"},
+  {words: ["Let's", "make", "a", "snowman"], correct: "Let's make a snowman", hint: "Давай слепим снеговика"}
+];
+
+let game6Current = 0;
+let game6Score = 0;
+let game6Built = [];
+
+function initGame6() {
+  game6Current = 0;
+  game6Score = 0;
+  document.getElementById('game6Score').textContent = 'Собрано: 0 / 8';
+  showGame6Sentence();
+}
+
+function showGame6Sentence() {
+  if(game6Current >= game6Sentences.length) {
+    document.getElementById('game6Prompt').textContent = '🎉 Все предложения собраны!';
+    showConfetti();
+    return;
+  }
+  
+  const s = game6Sentences[game6Current];
+  document.getElementById('game6Prompt').textContent = s.hint;
+  game6Built = [];
+  
+  const words = [...s.words];
+  for(let i = words.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [words[i], words[j]] = [words[j], words[i]];
+  }
+  
+  const builtDiv = document.getElementById('game6Built');
+  builtDiv.innerHTML = '';
+  
+  const wordsDiv = document.getElementById('game6Words');
+  wordsDiv.innerHTML = '';
+  words.forEach((w, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.textContent = w;
+    chip.dataset.idx = i;
+    chip.onclick = () => addGame6Word(w, chip);
+    wordsDiv.appendChild(chip);
+  });
+  
+  document.getElementById('game6Feedback').className = 'feedback';
+}
+
+function addGame6Word(word, el) {
+  game6Built.push(word);
+  el.classList.add('used');
+  
+  const builtDiv = document.getElementById('game6Built');
+  const chip = document.createElement('div');
+  chip.className = 'word-chip';
+  chip.textContent = word;
+  chip.onclick = () => {
+    chip.remove();
+    el.classList.remove('used');
+    const currentWords = [];
+    builtDiv.querySelectorAll('.word-chip').forEach(c => currentWords.push(c.textContent));
+    game6Built = currentWords;
+  };
+  builtDiv.appendChild(chip);
+}
+
+function clearGame6() {
+  game6Built = [];
+  document.getElementById('game6Built').innerHTML = '';
+  document.querySelectorAll('#game6Words .word-chip').forEach(c => c.classList.remove('used'));
+}
+
+function checkGame6() {
+  const correct = game6Sentences[game6Current].correct;
+  const answer = game6Built.join(' ');
+  const fb = document.getElementById('game6Feedback');
+  
+  if(answer === correct) {
+    game6Score++;
+    document.getElementById('game6Score').textContent = `Собрано: ${game6Score} / 8`;
+    fb.className = 'feedback show success';
+    fb.textContent = '✅ Правильно!';
+    speak(correct);
+  } else {
+    fb.className = 'feedback show error';
+    fb.textContent = `❌ Неправильно. Правильный ответ: ${correct}`;
+  }
+}
+
+function nextGame6() {
+  game6Current++;
+  showGame6Sentence();
+}
+
+// GAME 7: Super Quiz
+const game7Questions = [
+  {q: "Как по-английски «кататься на лыжах»?", options: ["go skiing", "go swimming", "go camping", "go surfing"], answer: 0},
+  {q: "Что значит «make a snowman»?", options: ["лепить снеговика", "кататься на лыжах", "строить дом", "играть в снег"], answer: 0},
+  {q: "«We usually go camping when it is...»", options: ["hot", "cold", "snowy", "rainy"], answer: 0},
+  {q: "Как по-английски «загорать»?", options: ["sunbathe", "swim", "ski", "camp"], answer: 0},
+  {q: "«Dad is windsurfing» — какое время?", options: ["Present Continuous", "Past Simple", "Present Simple", "Future"], answer: 0},
+  {q: "Где находится Сандра?", options: ["В Греции", "В Ирландии", "В Испании", "Во Франции"], answer: 0},
+  {q: "Что делает Тони?", options: ["Играет в гольф", "Плавает", "Загорает", "Читает"], answer: 0},
+  {q: "Какое слово со звуком /aʊ/?", options: ["down", "sun", "book", "read"], answer: 0},
+  {q: "«Have a picnic» переводится как...", options: ["устраивать пикник", "готовить обед", "ходить в магазин", "смотреть фильм"], answer: 0},
+  {q: "«Watch TV» — это...", options: ["смотреть телевизор", "слушать радио", "читать газету", "писать письмо"], answer: 0},
+  {q: "Какая погода в открытке?", options: ["Great / hot", "Cold and snowy", "Rainy", "Windy"], answer: 0},
+  {q: "«Read a book» = ?", options: ["читать книгу", "писать книгу", "рисовать книгу", "покупать книгу"], answer: 0},
+  {q: "Как пишется «виндсёрфинг»?", options: ["windsurfing", "windsurffing", "windserfing", "windsurfink"], answer: 0},
+  {q: "«Greetings from...» означает...", options: ["Привет из...", "Прощай", "Спасибо", "Извините"], answer: 0},
+  {q: "«See you soon» — это...", options: ["прощание", "приветствие", "благодарность", "вопрос"], answer: 0},
+  {q: "Present Continuous образуется с помощью...", options: ["am/is/are + V-ing", "V + s/es", "will + V", "did + V"], answer: 0},
+  {q: "«I'm by the pool now» — что делает?", options: ["Находится у бассейна", "Плавает", "Загорает", "Читает"], answer: 0},
+  {q: "Какое слово НЕ с «go»?", options: ["read a book", "go skiing", "go camping", "go swimming"], answer: 0},
+  {q: "«The hotel's fantastic» — что значит?", options: ["Отель фантастический", "Отель маленький", "Отель старый", "Отель далеко"], answer: 0},
+  {q: "«They're enjoying it a lot» — что значит?", options: ["Им очень нравится", "Им скучно", "Они голодны", "Они устали"], answer: 0}
+];
+
+let game7Current = 0;
+let game7Score = 0;
+
+function initGame7() {
+  game7Current = 0;
+  game7Score = 0;
+  document.getElementById('game7Result').classList.add('hidden');
+  document.getElementById('game7Score').textContent = 'Счёт: 0 / 20';
+  showGame7Question();
+}
+
+function showGame7Question() {
+  if(game7Current >= game7Questions.length) {
+    document.getElementById('game7Question').textContent = '';
+    document.getElementById('game7Options').innerHTML = '';
+    document.getElementById('game7QuestionNum').textContent = '🏆 Викторина завершена!';
+    document.getElementById('game7Progress').style.width = '100%';
+    
+    const result = document.getElementById('game7Result');
+    result.classList.remove('hidden');
+    
+    let grade = '';
+    let emoji = '';
+    if(game7Score >= 18) { grade = 'Отлично!'; emoji = '🌟🌟🌟'; }
+    else if(game7Score >= 14) { grade = 'Хорошо!'; emoji = '🌟🌟'; }
+    else if(game7Score >= 10) { grade = 'Удовлетворительно'; emoji = '🌟'; }
+    else { grade = 'Нужно повторить'; emoji = '📚'; }
+    
+    result.innerHTML = `<div class="result-display" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff;">
+      <div style="font-size:3em;">${emoji}</div>
+      <div>Результат: ${game7Score} / 20</div>
+      <div style="font-size:1.2em; margin-top:10px;">${grade}</div>
+    </div>`;
+    
+    if(game7Score >= 14) showConfetti();
+    return;
+  }
+  
+  const q = game7Questions[game7Current];
+  document.getElementById('game7QuestionNum').textContent = `Вопрос ${game7Current + 1} / 20`;
+  document.getElementById('game7Progress').style.width = `${(game7Current / game7Questions.length) * 100}%`;
+  document.getElementById('game7Question').textContent = q.q;
+  
+  const optDiv = document.getElementById('game7Options');
+  optDiv.innerHTML = '';
+  
+  const optIndices = q.options.map((_, i) => i);
+  for(let i = optIndices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [optIndices[i], optIndices[j]] = [optIndices[j], optIndices[i]];
+  }
+  
+  optIndices.forEach(oi => {
+    const btn = document.createElement('div');
+    btn.className = 'vpr-option';
+    btn.textContent = q.options[oi];
+    btn.onclick = () => {
+      if(oi === q.answer) {
+        btn.classList.add('correct-answer');
+        game7Score++;
+        document.getElementById('game7Score').textContent = `Счёт: ${game7Score} / 20`;
+      } else {
+        btn.classList.add('wrong-answer');
+        optDiv.querySelectorAll('.vpr-option').forEach(b => {
+          if(b.textContent === q.options[q.answer]) b.classList.add('correct-answer');
+        });
+      }
+      
+      setTimeout(() => {
+        game7Current++;
+        showGame7Question();
+      }, 1200);
+    };
+    optDiv.appendChild(btn);
+  });
+}
+
+// ============ PRONUNCIATION ============
+const pronWords = [
+  {word: 'down', hasSound: true},
+  {word: 'sun', hasSound: false},
+  {word: 'now', hasSound: true},
+  {word: 'book', hasSound: false},
+  {word: 'brown', hasSound: true},
+  {word: 'read', hasSound: false},
+  {word: 'blouse', hasSound: true},
+  {word: 'house', hasSound: true},
+  {word: 'mouse', hasSound: true},
+  {word: 'out', hasSound: true},
+  {word: 'cloud', hasSound: true},
+  {word: 'play', hasSound: false},
+  {word: 'snow', hasSound: true},
+  {word: 'watch', hasSound: false},
+  {word: 'camping', hasSound: false}
+];
+
+let pronSelected = [];
+
+function initPron() {
+  pronSelected = [];
+  const container = document.getElementById('pronExercise');
+  container.innerHTML = '';
+  
+  const shuffled = [...pronWords];
+  for(let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  
+  shuffled.forEach((w, i) => {
+    const tag = document.createElement('div');
+    tag.className = 'word-tag';
+    tag.textContent = w.word;
+    tag.dataset.idx = i;
+    tag.dataset.hasSound = w.hasSound;
+    tag.onclick = () => {
+      tag.classList.toggle('selected');
+    };
+    container.appendChild(tag);
+  });
+  
+  document.getElementById('pronFeedback').className = 'feedback';
+}
+
+function checkPron() {
+  const tags = document.querySelectorAll('#pronExercise .word-tag');
+  let correct = 0;
+  let total = pronWords.filter(w => w.hasSound).length;
+  
+  tags.forEach(tag => {
+    const hasSound = tag.dataset.hasSound === 'true';
+    const isSelected = tag.classList.contains('selected');
+    
+    if(hasSound && isSelected) correct++;
+    if(!hasSound && isSelected) correct--;
+    
+    tag.style.background = hasSound ? '#00b894' : '#d63031';
+    tag.style.opacity = '0.6';
+    if(hasSound && isSelected) { tag.style.opacity = '1'; tag.style.background = '#00b894'; }
+    if(!hasSound && !isSelected) { tag.style.opacity = '1'; tag.style.background = '#6c5ce7'; }
+  });
+  
+  const fb = document.getElementById('pronFeedback');
+  if(correct === total) {
+    fb.className = 'feedback show success';
+    fb.textContent = `🎉 Отлично! Все ${correct} слова найдены!`;
+    showConfetti();
+  } else {
+    fb.className = 'feedback show error';
+    fb.textContent = `Найдено ${correct} из ${total}. Зелёные — со звуком /aʊ/`;
+  }
+}
+
+// ============ READING ============
+let readScore = 0;
+let readAnswered = {};
+
+function selectReadAnswer(qNum, el, isCorrect) {
+  if(readAnswered[qNum]) return;
+  readAnswered[qNum] = true;
+  
+  const container = el.parentElement;
+  const options = container.querySelectorAll('.vpr-option');
+  
+  if(isCorrect) {
+    el.classList.add('correct-answer');
+    readScore++;
+  } else {
+    el.classList.add('wrong-answer');
+    options.forEach(opt => {
+      if(opt.onclick.toString().includes('true')) opt.classList.add('correct-answer');
+    });
+  }
+  
+  document.getElementById('readScore').textContent = `Правильных ответов: ${readScore} / 6`;
+}
+
+function resetReading() {
+  readScore = 0;
+  readAnswered = {};
+  document.getElementById('readScore').textContent = 'Правильных ответов: 0 / 6';
+  for(let i = 1; i <= 6; i++) {
+    const container = document.getElementById(`readQ${i}`);
+    if(container) {
+      container.querySelectorAll('.vpr-option').forEach(opt => {
+        opt.classList.remove('correct-answer', 'wrong-answer');
+      });
+    }
+  }
+}
+
+// ============ FIND WORDS ============
+function initFindWords() {
+  const words = ['skiing', 'book', 'TV', 'snowman', 'picnic', 'camping', 'windsurfing', 'golf', 'swimming', 'sunbathing'];
+  const container = document.getElementById('findWords');
+  container.innerHTML = '';
+  
+  const shuffled = [...words];
+  for(let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  
+  shuffled.forEach(w => {
+    const tag = document.createElement('div');
+    tag.className = 'word-tag';
+    tag.textContent = w;
+    tag.dataset.word = w;
+    tag.onclick = () => {
+      tag.classList.toggle('selected');
+    };
+    container.appendChild(tag);
+  });
+}
+
+function checkFindWords() {
+  const tags = document.querySelectorAll('#findWords .word-tag');
+  const foundInText = ['windsurfing', 'golf', 'swimming', 'sunbathing'];
+  
+  tags.forEach(tag => {
+    const word = tag.dataset.word;
+    const inText = foundInText.includes(word);
+    const isSelected = tag.classList.contains('selected');
+    
+    if(inText && isSelected) {
+      tag.style.background = '#00b894';
+      tag.style.opacity = '1';
+    } else if(!inText && isSelected) {
+      tag.style.background = '#d63031';
+      tag.style.opacity = '0.6';
+    } else if(inText && !isSelected) {
+      tag.style.background = '#00b894';
+      tag.style.opacity = '0.6';
+    } else {
+      tag.style.opacity = '0.5';
+    }
+  });
+  
+  const fb = document.getElementById('findWordsFeedback');
+  fb.className = 'feedback show info';
+  fb.textContent = `В тексте открытки есть: ${foundInText.join(', ')}. Зелёные — правильные ответы.`;
+}
+
+// ============ VPR ============
+let vprAnswers = {};
+
+function selectVPR(containerId, el, isCorrect) {
+  const container = document.getElementById(containerId);
+  container.querySelectorAll('.vpr-option').forEach(opt => opt.classList.remove('selected'));
+  el.classList.add('selected');
+  vprAnswers[containerId] = isCorrect;
+}
+
+function checkAllVPR() {
+  const total = 12;
+  let correct = 0;
+  
+  for(let i = 1; i <= total; i++) {
+    const containerId = i <= 4 ? `vprA${i}` : i <= 8 ? `vprB${i-4}` : `vprC${i-8}`;
+    const container = document.getElementById(containerId);
+    if(!container) continue;
+    
+    const selected = container.querySelector('.selected');
+    if(selected) {
+      if(vprAnswers[containerId]) {
+        selected.classList.add('correct-answer');
+        correct++;
+      } else {
+        selected.classList.add('wrong-answer');
+        container.querySelectorAll('.vpr-option').forEach(opt => {
+          if(opt.onclick.toString().includes('true')) opt.classList.add('correct-answer');
+        });
+      }
+    }
+  }
+  
+  document.getElementById('vprTotalScore').textContent = `Результат ВПР: ${correct} / ${total}`;
+  
+  if(correct >= 10) showConfetti();
+}
+
+function resetVPR() {
+  vprAnswers = {};
+  document.querySelectorAll('.vpr-option').forEach(opt => {
+    opt.classList.remove('selected', 'correct-answer', 'wrong-answer');
+  });
+  document.getElementById('vprTotalScore').textContent = 'Результат ВПР: 0 / 12';
+}
+
+// ============ WRITING ============
+document.addEventListener('DOMContentLoaded', () => {
+  const textarea = document.getElementById('postcardText');
+  if(textarea) {
+    textarea.addEventListener('input', () => {
+      const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0);
+      document.getElementById('wordCount').textContent = words.length;
+    });
+  }
+});
+
+function checkPostcard() {
+  const text = document.getElementById('postcardText').value.trim();
+  const wordCount = text.split(/\s+/).filter(w => w.length > 0).length;
+  const fb = document.getElementById('postcardFeedback');
+  
+  let issues = [];
+  if(wordCount < 40) issues.push('Слишком мало слов (нужно около 60)');
+  if(!text.toLowerCase().includes('dear')) issues.push('Добавь приветствие (Dear...)');
+  if(!text.toLowerCase().includes('see you') && !text.toLowerCase().includes('love')) issues.push('Добавь прощание');
+  
+  if(issues.length === 0) {
+    fb.className = 'feedback show success';
+    fb.textContent = `🎉 Отличная открытка! ${wordCount} слов. Все элементы на месте!`;
+    showConfetti();
+  } else {
+    fb.className = 'feedback show error';
+    fb.textContent = '⚠️ ' + issues.join('. ');
+  }
+}
+
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+  const check = li.querySelector('.check');
+  check.textContent = li.classList.contains('checked') ? '✅' : '⬜';
+}
+
+// ============ UTILS ============
+function showConfetti() {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'confetti';
+  document.body.appendChild(canvas);
+  
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
+  const particles = [];
+  const colors = ['#6c5ce7', '#00b894', '#fdcb6e', '#d63031', '#0984e3', '#fd79a8', '#ffeaa7'];
+  
+  for(let i = 0; i < 150; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 10 + 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: Math.random() * 3 + 2,
+      angle: Math.random() * Math.PI * 2,
+      spin: Math.random() * 0.2 - 0.1
+    });
+  }
+  
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y += p.speed;
+      p.angle += p.spin;
+      p.x += Math.sin(p.angle) * 2;
+      
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    
+    frame++;
+    if(frame < 200) {
+      requestAnimationFrame(animate);
+    } else {
+      canvas.remove();
+    }
+  }
+  animate();
+}
+
+// Scroll to top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTopBtn');
+  btn.classList.toggle('show', window.scrollY > 300);
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  initChooseWord();
+  initPron();
+  initFindWords();
+});
+</script>
+</body>
+</html>
+
